@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('bookings', function (Blueprint $table) {
-            $table->timestamp('check_in')->nullable()->after('booking_end'); // Kolom cek-in
+            $table->timestamp('check_in')->nullable()->after('hours'); // Kolom cek-in
             $table->timestamp('check_out')->nullable()->after('check_in');   // Kolom cek-out
             $table->boolean('is_checked_in')->default(false)->after('check_out'); // Status cek-in
         });

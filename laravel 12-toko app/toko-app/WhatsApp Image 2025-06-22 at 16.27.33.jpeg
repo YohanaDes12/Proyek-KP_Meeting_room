@@ -1,0 +1,2 @@
+\App\Models\Category::all()
+\App\Models\Product::all() 
