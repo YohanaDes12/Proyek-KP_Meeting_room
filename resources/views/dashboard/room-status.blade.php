@@ -1,34 +1,26 @@
+@extends('user.layouts.app')
 
+@section('title', 'Status Ruangan')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Status Ruangan</title>
-    <link rel="icon" href="{{ asset('bookmeet.png') }}" type="image/x-icon">
-
-    <link rel="icon" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
-    <link rel="icon" sizes="64x64" href="{{ asset('favicon-64x64.png') }}">
-
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+@section('styles')
     <style>
-        body {
-            font-family: 'Poppins', sans-serif; /* Pastikan Poppins diterapkan */
-            background-color: #eef2f6; /* Latar belakang abu-abu sangat muda */
-            padding: 20px;
+        /* --- MODIFIKASI: Sembunyikan Footer Bawaan Layout --- */
+        /* Ini akan menyembunyikan footer dari file app.blade.php agar tidak muncul ganda */
+        /* karena halaman ini sudah punya footer khusus (running text) */
+        footer, .footer {
+            display: none !important;
         }
 
+        /* --- Style Halaman Room Status --- */
+        
         .status-container {
             background: #ffffff; /* Latar belakang putih bersih */
             border-radius: 15px;
             box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); /* Bayangan lembut */
             padding: 25px; /* Padding sedikit lebih kecil */
-            margin-bottom: 20px;
+            margin-bottom: 40px; /* Tambah jarak bawah agar tidak tertutup running text */
             overflow-x: hidden; /* Pastikan tidak ada scroll horizontal di container utama */
+            margin-top: 20px; 
         }
 
         /* Header Baru (Logo & Judul Terintegrasi) - Sangat Ramping */
@@ -251,7 +243,6 @@
                 font-size: 0.7rem;
                 padding: 6px 3px;
             }
-            /* Menyesuaikan tinggi wrapper tabel untuk mobile */
             .table-wrapper {
                 max-height: 250px; /* Lebih pendek di mobile agar muat */
             }
@@ -282,9 +273,10 @@
             }
         }
     </style>
-</head>
-<body>
-    <div class="status-container"> {{-- Menggunakan container-fluid untuk lebar penuh --}}
+@endsection
+
+@section('content')
+    <div class="container-fluid status-container">
         <div class="status-header">
             <img src="{{ asset('img/msa.png') }}" alt="Logo BPR MSA">
             <h1>Status Pemakaian Ruangan</h1>
@@ -394,11 +386,12 @@
     <div class="running-text">
         <span>#AndaTidakSendiri ==> BPR MSA terdaftar dan diawasi oleh OJK, serta merupakan peserta penjaminan LPS. <== #ImajinasiTakBertepi</span>
     </div>
+@endsection
 
+@section('scripts')
     <script>
         setInterval(() => {
             window.location.reload();
         }, 30000);
     </script>
-</body>
-</html>
+@endsection
